@@ -91,7 +91,7 @@ function Start-R4SpectraStandard($Context,[switch]$SelfReference) {
    $snapshot=Join-Path $scratch 'VERSION.R4S';Copy-Item -LiteralPath $source -Destination $snapshot;$source=$snapshot
   }
   if($target -ieq '/boot/r4os.elf'){
-   $kernelOwner=Join-Path $Context.repositories 'Kernel'
+   $kernelOwner=Join-Path $Context.repositories 'Core/Kernel'
    . (Join-Path $kernelOwner 'Tools/BuildMetadata.ps1')
    $kernelBuild=Get-R4KernelBuildMetadata -KernelRoot $kernelOwner -Artifact $source
    [IO.File]::WriteAllText((Join-Path $scratch 'kernel.build.json'),($kernelBuild|ConvertTo-Json -Depth 24),[Text.UTF8Encoding]::new($false))

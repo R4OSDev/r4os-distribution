@@ -291,10 +291,8 @@ function Get-RepositorySpecs {
     $specs = @()
     $specs += New-RepositorySpec 'Project' $Context.WorkspaceRoot 'R4OSDev/r4os-project'
     # DevKit is an installation location, not a published source component.
-    $specs += New-RepositorySpec 'Contract' $Context.ContractRoot 'R4OSDev/r4os-contract'
-    $specs += New-RepositorySpec 'SDK' $Context.SdkRoot 'R4OSDev/r4os-sdk'
+    $specs += New-RepositorySpec 'Core' (Split-Path -Parent $Context.KernelRoot) 'R4OSDev/r4os-core'
     $specs += New-RepositorySpec 'Libraries' $Context.LibrariesRoot 'R4OSDev/r4os-libraries'
-    $specs += New-RepositorySpec 'Kernel' $Context.KernelRoot 'R4OSDev/r4os-kernel'
     $specs += New-RepositorySpec 'Distribution' $Context.DistributionRoot 'R4OSDev/r4os-distribution'
 
     $roles = @(
@@ -620,7 +618,7 @@ function New-ReleasePreparation {
             schema=1;sdk_version=$sdkData.sdk_version;authority='SDK/Profiles/Build.json, Tools.json, Components.json';
             profile_sources=$sdkData.hashes;kernel=$sdkSelection.profile;components=$sdkSelection.components;
             profiles=$sdkData.Build.profiles;system_libraries=$sdkSelection.system_libraries;
-            sdk_release=('https://github.com/R4OSDev/r4os-sdk/releases/tag/v'+$sdkData.sdk_version)
+            sdk_release=('https://github.com/R4OSDev/r4os-core/releases/tag/v'+$sdkData.sdk_version)
         })
         Write-JsonFile -Path $sourceManifestPath -Value $sourceManifest
 

@@ -21,8 +21,8 @@ function Invoke-R4SnesGuestBenchmark {
   $inventory=Join-Path $scratch 'MODULES.JSON';$components=Join-Path $scratch 'components.plan'
   $catalog=Join-Path $context.sdk ('zig-out/bin/module-catalog'+$context.suffix)
   $selection=@('workspace-image-plan','--workspace-map',(Join-Path $context.input 'WorkspaceModules.map'),'--image-mode','test',
-   '--output',$components,'--inventory-output',$inventory,'--kernel-version-source',(Join-Path $context.repositories 'Kernel/VERSION.R4S'),
-   '--kernel-artifact',(Join-Path $context.repositories 'Kernel/zig-out/bin/r4os.elf'),'--include-target','/R4OS/SUBSYSTEMS/r4os.snes/R4SNES.R4X')
+   '--output',$components,'--inventory-output',$inventory,'--kernel-version-source',(Join-Path $context.repositories 'Core/Kernel/VERSION.R4S'),
+   '--kernel-artifact',(Join-Path $context.repositories 'Core/Kernel/zig-out/bin/r4os.elf'),'--include-target','/R4OS/SUBSYSTEMS/r4os.snes/R4SNES.R4X')
   & $catalog @selection|Out-Host
   if($LASTEXITCODE -ne 0){throw 'SNES private catalog failed'}
   $selected=Get-Content -Raw $inventory|ConvertFrom-Json

@@ -55,7 +55,7 @@ try {
   if($found.Count -ne 1){throw "Module identity must resolve exactly once: $Name"}
   $modules[$Name]=$found[0];return $found[0]
  }
- $kernelVersion=(Get-InstallationFields (Join-Path $context.repositories 'Kernel/VERSION.R4S')).KERNEL_VERSION
+ $kernelVersion=(Get-InstallationFields (Join-Path $context.repositories 'Core/Kernel/VERSION.R4S')).KERNEL_VERSION
  $records=[Collections.Generic.List[object]]::new()
  $total=0
  foreach($groupName in $selection){
@@ -95,7 +95,7 @@ try {
    }
   }
   if($groupName -ceq 'platform'){
-   $kernel=Join-Path $context.repositories 'Kernel/zig-out/bin/r4os.elf'
+   $kernel=Join-Path $context.repositories 'Core/Kernel/zig-out/bin/r4os.elf'
    $payloads.Add($kernel+'|/boot/r4os.elf|boot-kernel')
    $components.Add([pscustomobject]@{name='KERNEL';kind='KERNEL';version=$kernelVersion;target='/boot/r4os.elf';artifact=$kernel})
   }else{
@@ -162,7 +162,7 @@ try {
   $batch.payloads=$count
  }
 
- $receipt=[ordered]@{schema=2;release=$ReleaseVersion;vendor=$Vendor;kernel=$kernelVersion;contract_sha256=(Get-FileHash -LiteralPath (Join-Path $context.repositories 'Contract/Generated/Inventory/API.json')).Hash.ToLowerInvariant();groups=@($records);total_payloads=$total;
+ $receipt=[ordered]@{schema=2;release=$ReleaseVersion;vendor=$Vendor;kernel=$kernelVersion;contract_sha256=(Get-FileHash -LiteralPath (Join-Path $context.repositories 'Core/Contract/Generated/Inventory/API.json')).Hash.ToLowerInvariant();groups=@($records);total_payloads=$total;
   install_order='Install platform and reboot first. Install preload and reboot twice to cover interrupted commit or boot recovery: Limine reads files before early replay; a normal commit replaces them before reboot. Then stage core/api/video/desktop together and commit once.';batches=$batches;
   configuration='No CONFIG, SERVICES, DISPLAY or user preferences are overwritten. Explicit driver activation belongs to the installation operator.';
   inventory='MODULES.JSON is maintained transactionally by SYSUPD; this receipt is build evidence, not an installed hardware catalog.';

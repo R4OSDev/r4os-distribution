@@ -34,7 +34,7 @@ function Add-R4GraphicsImageSelection($Context,[string]$Name,[ValidateSet('amd',
  if($found.Count -ne $wanted.Count){throw 'An explicitly requested graphics module is missing.'}
  $args=@('workspace-image-plan','--workspace-map',(Join-Path $Context.input 'WorkspaceModules.map'),'--image-mode',$Name.ToLowerInvariant(),
   '--output',(Join-Path $Context.input $ComponentPlan),'--inventory-output',$inventory,
-  '--kernel-version-source',(Join-Path $Context.repositories 'Kernel/VERSION.R4S'),'--kernel-artifact',(Join-Path $Context.repositories 'Kernel/zig-out/bin/r4os.elf'))
+  '--kernel-version-source',(Join-Path $Context.repositories 'Core/Kernel/VERSION.R4S'),'--kernel-artifact',(Join-Path $Context.repositories 'Core/Kernel/zig-out/bin/r4os.elf'))
  foreach($target in ($explicit|Sort-Object)){$args+=@('--include-target',$target)}
  Invoke-R4Distribution (Join-Path $Context.sdk ('zig-out/bin/module-catalog'+$Context.suffix)) $args
  $final=Get-Content -Raw $inventory|ConvertFrom-Json

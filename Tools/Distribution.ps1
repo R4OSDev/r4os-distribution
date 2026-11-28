@@ -169,7 +169,7 @@ function New-R4QuickSource($Context) {
  # Kernel invariants run before the shell; privileged TCP work belongs to
  # the existing explicit Spectra check in a minimal standalone terminal.
  $canonical=Join-Path $Context.output 'Profiles/Test'
- $kernel=Get-Content -Raw -LiteralPath (Join-Path $Context.root '../Kernel/zig-out/bin/r4os.build.json')|ConvertFrom-Json -AsHashtable
+ $kernel=Get-Content -Raw -LiteralPath (Join-Path $Context.root '../Core/Kernel/zig-out/bin/r4os.build.json')|ConvertFrom-Json -AsHashtable
  $image=Get-Content -Raw -LiteralPath (Join-Path $canonical 'image.json')|ConvertFrom-Json -AsHashtable
  if($image.structure.bootHashes['boot/r4os.elf'] -cne $kernel.sha256){throw 'Rebuild the Test image before Quick; its BOOT kernel is stale.'}
  $quick=Join-Path $Context.output 'Diagnostics/Quick'
