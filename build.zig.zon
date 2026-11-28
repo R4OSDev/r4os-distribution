@@ -4,16 +4,10 @@
     .fingerprint = 0x2d91a527bbcca34b,
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
-        // The identity is pinned here. Build.bat and Build.sh map the actual
-        // SDK, Contract and Libraries checkouts from Settings.R4S as local
-        // Zig forks.
-        .r4os_sdk = .{
-            .url = "https://github.com/R4OSDev/r4os-sdk/archive/e28ee61c5d89b11bbebc29880e0ecc6ea2f23c2c.tar.gz",
-            .hash = "r4os_sdk-0.64.245-NnPzAjxPGwJFOh6GXTz4-_560lehS8y61yrSQxz9j_FO",
-        },
+        // The project starter binds SDK_ROOT into the local build.
         .r4os_libraries = .{
-            .url = "https://github.com/R4OSDev/r4os-libraries/archive/57137624f1f2951ef28f454bc48cbc990d322742.tar.gz",
-            .hash = "r4os_libraries-0.64.77-dH4fNcjUewNNHtU6yMo4v8WsgJ61A87u74qMVKhvRPrK",
+            .url = "https://github.com/R4OSDev/r4os-libraries/archive/7ae9d945c857ab5ea09a5557b13da16d8225d234.tar.gz",
+            .hash = "r4os_libraries-0.64.78-dH4fNX3KewObs7b21MDta_6Xi-AJT7Yp2PqErDj6mcEc",
         },
     },
     .paths = .{

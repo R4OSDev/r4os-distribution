@@ -22,7 +22,9 @@ function Build-R4DistributionTools($Context,[switch]$Tests,[switch]$FontTests,[s
  $Context.zig=$sdkContext.zig
  Assert-R4SdkProjectPins $Context.sdk $Context.root
 
- $arguments=@('build','--prefix',$Context.prefix,'--cache-dir',(Join-Path $Context.output '.Cache/build'),'--global-cache-dir',(Join-Path $Context.output '.Cache/global'),('-Doptimize='+$sdkContext.data.Build.codegen.host.optimize),"--fork=$($Context.sdk)","--fork=$($Context.contract)","--fork=$($Context.libraries)")
+ . (Join-Path $Context.sdk 'Tools/LocalProject.ps1')
+ $buildFile=Get-R4SdkOwnerBuildFile $Context.root $Context.sdk (Join-Path $install '.Cache/ZigOwners')
+ $arguments=@('build','--build-file',$buildFile,('-Dr4os-owner-root='+$Context.root),'--prefix',$Context.prefix,'--cache-dir',(Join-Path $Context.output '.Cache/build'),'--global-cache-dir',(Join-Path $Context.output '.Cache/global'),('-Doptimize='+$sdkContext.data.Build.codegen.host.optimize),"--fork=$($Context.contract)","--fork=$($Context.libraries)")
  if($Tests){$arguments+='test'}
  if($FontTests){
   if($Tests){throw 'Select either all distribution tests or focused font tests.'}
