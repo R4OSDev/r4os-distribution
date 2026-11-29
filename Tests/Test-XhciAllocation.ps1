@@ -4,7 +4,7 @@ Set-StrictMode -Version Latest
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
 if(!$OutputRoot){$OutputRoot=Join-Path $workspace ('Temp/XhciAllocation/'+[Guid]::NewGuid().ToString('N'))}
 [IO.Directory]::CreateDirectory($OutputRoot)|Out-Null
-$owner=Join-Path $workspace 'Repositories/Kernel/Rust/usb/xhci_runtime.rs'
+$owner=Join-Path $workspace 'Repositories/Core/Kernel/Rust/usb/xhci_runtime.rs'
 $source=[IO.File]::ReadAllText($owner)
 function Read-OwnerFunction([string]$Name){
     $start=$source.IndexOf("pub(super) unsafe fn $Name(",[StringComparison]::Ordinal)

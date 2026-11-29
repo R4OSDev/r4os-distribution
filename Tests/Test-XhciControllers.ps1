@@ -186,12 +186,12 @@ try {
     if($InputOnly -and $Mode -ne 'Multi'){throw '-InputOnly requires Multi routing.'}
     if($SkipComparison -and ($WorkOnly -or $Mode -ne 'Multi')){throw '-SkipComparison requires a Multi lifecycle run.'}
     foreach($path in @($creator,$zig,$limine,(Join-Path $source 'image-adds.txt'),(Join-Path $source 'recovery-adds.txt'))){if(!(Test-Path -LiteralPath $path -PathType Leaf)){throw "Missing input: $path"}}
-    $kernel=if($KernelArtifact){[IO.Path]::GetFullPath($KernelArtifact,$workspace)}else{Join-Path $workspace 'Repositories/Kernel/zig-out/bin/r4os.elf'}
+    $kernel=if($KernelArtifact){[IO.Path]::GetFullPath($KernelArtifact,$workspace)}else{Join-Path $workspace 'Repositories/Core/Kernel/zig-out/bin/r4os.elf'}
     $kernelHash=(Get-FileHash -LiteralPath $kernel -Algorithm SHA256).Hash.ToLowerInvariant()
     $canonical=Get-Content -Raw -LiteralPath (Join-Path $source 'image.json')|ConvertFrom-Json -AsHashtable
     if($canonical.structure.bootHashes['boot/r4os.elf'] -cne $kernelHash){throw 'Build the current kernel and Test image before USB acceptance.'}
     $release=Read-Version (Join-Path $distribution 'Injection/R4OS/CONFIG/VERSION.R4S') 'RELEASE_VERSION'
-    $kernelVersion=Read-Version (Join-Path $workspace 'Repositories/Kernel/VERSION.R4S') 'KERNEL_VERSION'
+    $kernelVersion=Read-Version (Join-Path $workspace 'Repositories/Core/Kernel/VERSION.R4S') 'KERNEL_VERSION'
     Checked $zig @('cc','-O2',(Join-Path $recoveryTools 'Guest-Askpass.c'),'-o',$askpass)
     # Derive one private image with an ordinary console. Never enable the
     # unrelated full subsystem/headless test matrix or alter source injections.
@@ -245,7 +245,7 @@ try {
         $bytes=[byte[]]::new(256KB);[Random]::new(86025+$i).NextBytes($bytes);[IO.File]::WriteAllBytes($path,$bytes)
         $hash=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
         $payloads+=@{index=$i;bytes=$bytes.Length;sha256=$hash;source=$path}
-        $mediaArgs=@('format-ntfs','--output',(Join-Path $OutputRoot "usb$i.img"),'--meta',(Join-Path $workspace 'Repositories/SDK/Tests/Fixture/Ntfs/Meta0605'),'--size','32','--partition','--label',"USBTEST$i",'--serial',('86610'+$i),'--add',"${path}:/PAYLOAD$i.BIN")
+        $mediaArgs=@('format-ntfs','--output',(Join-Path $OutputRoot "usb$i.img"),'--meta',(Join-Path $workspace 'Repositories/Core/SDK/Tests/Fixture/Ntfs/Meta0605'),'--size','32','--partition','--label',"USBTEST$i",'--serial',('86610'+$i),'--add',"${path}:/PAYLOAD$i.BIN")
         if($Mode -ceq 'Multi'){
             $unread=Join-Path $OutputRoot "UNREAD$i.BIN";$bytes=[byte[]]::new(4MB);[Random]::new(86620+$i).NextBytes($bytes)
             [IO.File]::WriteAllBytes($unread,$bytes);$mediaArgs+=@('--add',"${unread}:/UNREAD$i.BIN",'--add',"${unread}:/FALLBACK$i.BIN")

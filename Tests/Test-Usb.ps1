@@ -30,7 +30,7 @@ if($PackagedStarter){
  foreach($relative in @('CreateUSB.ps1','CreateUSB.bat','CreateUSB.sh','Tools/USB/linux-x86_64/imagecreater','Tools/USB/windows-x86_64/imagecreater.exe')){
   Require (Test-Path -LiteralPath (Join-Path $bundle $relative) -PathType Leaf) "Packaged USB input missing: $relative"
  }
-}else{$null=New-R4UsbStarterBundle -Root $root -Zig $Zig -Sdk (Join-Path $workspace 'Repositories/SDK') -Destination $bundle}
+}else{$null=New-R4UsbStarterBundle -Root $root -Zig $Zig -Sdk (Join-Path $workspace 'Repositories/Core/SDK') -Destination $bundle}
 $starter=if($PackagedStarter -and $IsLinux){'sh'}else{'pwsh'}
 [string[]]$starterArguments=@(if($PackagedStarter -and $IsLinux){Join-Path $bundle 'CreateUSB.sh'}else{'-NoProfile';'-File';Join-Path $bundle 'CreateUSB.ps1'})
 if($IsLinux){[IO.File]::SetUnixFileMode((Join-Path $bundle 'Tools/USB/linux-x86_64/imagecreater'),[IO.UnixFileMode]::UserRead -bor [IO.UnixFileMode]::UserWrite)}
