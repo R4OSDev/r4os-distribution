@@ -8,7 +8,7 @@ function Get-InstallationFields([string]$Path) {
     return $result
 }
 function Get-InstallationPath([string]$Base,[string]$Path) {
-    return [IO.Path]::GetFullPath((Join-Path $Base $Path.Replace('\',[IO.Path]::DirectorySeparatorChar)))
+    return [IO.Path]::GetFullPath($Path.Replace('\',[IO.Path]::DirectorySeparatorChar), [IO.Path]::GetFullPath($Base))
 }
 function Invoke-InstallationTool([string]$Program,[string[]]$Arguments) {
     & $Program @Arguments
